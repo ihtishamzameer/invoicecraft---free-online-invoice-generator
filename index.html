@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker</title>
+    <meta
+      name="description"
+      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+    />
+    <meta
+      name="keywords"
+      content="free online invoice generator, invoice generator pdf, free invoice maker, freelance invoice template, gst invoice generator, quotation generator, receipt generator"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="InvoiceCraft" />
+    <meta property="og:title" content="InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker" />
+    <meta
+      property="og:description"
+      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker" />
+    <meta
+      name="twitter:description"
+      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('invoicecraft_settings');
+          var theme = saved ? JSON.parse(saved).theme : 'light';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme === 'dark' || (theme === 'system' && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

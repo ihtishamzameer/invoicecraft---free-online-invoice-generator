@@ -19,9 +19,9 @@ export const DiscountCalculatorPage: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
 
   useSeo({
-    title: 'Free Discount Calculator – Percentage, Stacked & Tax Savings | InvoiceCraft',
+    title: 'Free Discount Calculator – Percentage, Stacked & Tax Savings | InvoiceGenTool',
     description:
-      'Calculate sale prices, stacked percentage discounts, fixed markdowns, total savings, and post-discount sales tax instantly with our free discount calculator.',
+      'Calculate sale prices, stacked percentage discounts, fixed markdowns, total savings, and post-discount sales tax instantly with InvoiceGenTool.',
     keywords:
       'discount calculator, percentage off calculator, stacked discount calculator, sale price calculator, price markdown calculator',
     breadcrumbLabel: 'Discount Calculator',
@@ -29,7 +29,8 @@ export const DiscountCalculatorPage: React.FC = () => {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'InvoiceCraft Discount Calculator',
+      name: 'InvoiceGenTool Discount Calculator',
+      url: 'https://invoicegentool.netlify.app/discount-calculator',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -305,6 +306,25 @@ export const DiscountCalculatorPage: React.FC = () => {
           </div>
         </section>
       </div>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          How Stacked Discounts &amp; Post-Discount Tax Are Calculated
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          When applying two sequential discounts (such as a 20% seasonal reduction plus an extra 10%
+          client loyalty discount), the second percentage applies to the already-reduced price rather
+          than the original figure—producing a 28% effective discount instead of 30%. Tax is then
+          applied to the discounted subtotal. For step-by-step billing examples, read{' '}
+          <Link
+            to="/resources/how-to-calculate-invoice-totals"
+            className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            How to Calculate Invoice Totals
+          </Link>
+          .
+        </p>
+      </section>
 
       <AdSlot slotName="discount-calculator-bottom" />
     </div>

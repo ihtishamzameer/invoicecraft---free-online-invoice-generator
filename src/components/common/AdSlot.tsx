@@ -2,38 +2,40 @@ import React from 'react';
 
 interface AdSlotProps {
   slotName: string;
+  adSlotId?: string;
   format?: 'horizontal' | 'rectangle';
   className?: string;
 }
 
 /**
- * Designated responsive Google AdSense container.
- * Hidden automatically during PDF/print output via `.no-print`.
- * Replace the inner placeholder container with your `<ins class="adsbygoogle">` tag once AdSense is approved.
+ * Non-intrusive Google AdSense container.
+ * Renders only when a live AdSense slot ID is configured so visitors never see empty placeholder boxes
+ * and Core Web Vitals (CLS) remain unaffected. Automatically hidden during print/PDF export.
  */
 export const AdSlot: React.FC<AdSlotProps> = ({
   slotName,
+  adSlotId,
   format = 'horizontal',
   className = '',
 }) => {
-  const heightClass = format === 'rectangle' ? 'min-h-[250px]' : 'min-h-[90px]';
+  if (!adSlotId) {
+    return null;
+  }
 
   return (
     <aside
-      aria-label={`Advertisement space: ${slotName}`}
+      aria-label={`Sponsored advertisement: ${slotName}`}
       data-ad-slot={slotName}
-      className={`no-print my-6 w-full ${className}`}
+      className={`no-print my-6 w-full overflow-hidden ${className}`}
     >
-      <div
-        className={`flex w-full flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-100/60 px-4 py-3 text-center dark:border-slate-800/80 dark:bg-slate-900/40 ${heightClass}`}
-      >
-        <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Advertisement
-        </span>
-        <span className="mt-0.5 text-xs text-slate-400 dark:text-slate-600">
-          Reserved responsive ad unit ({slotName})
-        </span>
-      </div>
+      <ins
+        className="adsbygoogle block w-full"
+        style={{ display: 'block', minHeight: format === 'rectangle' ? '250px' : '90px' }}
+        data-ad-client="ca-pub-3811621929909147"
+        data-ad-slot={adSlotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 };

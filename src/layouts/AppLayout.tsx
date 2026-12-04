@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Calculator,
-  FileCheck2,
+  ChevronRight,
   FilePlus2,
   FileSpreadsheet,
+  HelpCircle,
   History,
   LayoutDashboard,
   Menu,
@@ -18,10 +20,12 @@ import {
 import { useAppStore } from '../context/AppContext';
 import { Link, useRouter } from '../router/Router';
 import { ThemePreference } from '../types/invoice';
+import { BrandLogo } from '../components/common/BrandLogo';
 import { ToastRegion } from '../components/common/ToastRegion';
 
 interface AppLayoutProps {
   pageTitle: string;
+  breadcrumbs?: { label: string; to?: string }[];
   children: React.ReactNode;
 }
 
@@ -39,13 +43,26 @@ const TOOLS_NAV = [
   { label: 'Discount Calculator', to: '/discount-calculator', icon: Percent },
 ];
 
-const THEME_OPTIONS: { value: ThemePreference; label: string; icon: React.FC<{ className?: string }> }[] = [
+const LEARN_NAV = [
+  { label: 'Guides & Resources', to: '/resources', icon: BookOpen },
+  { label: 'FAQ', to: '/faq', icon: HelpCircle },
+];
+
+const THEME_OPTIONS: {
+  value: ThemePreference;
+  label: string;
+  icon: React.FC<{ className?: string }>;
+}[] = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
   { value: 'system', label: 'Auto', icon: Monitor },
 ];
 
-export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => {
+export const AppLayout: React.FC<AppLayoutProps> = ({
+  pageTitle,
+  breadcrumbs,
+  children,
+}) => {
   const { path, navigate } = useRouter();
   const { settings, setTheme, resolvedTheme, setEditingInvoiceId } = useAppStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -60,15 +77,22 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
   };
 
-  const renderNavLink = (item: { label: string; to: string; icon: React.FC<{ className?: string }> }) => {
+  const renderNavLink = (item: {
+    label: string;
+    to: string;
+    icon: React.FC<{ className?: string }>;
+  }) => {
     const Icon = item.icon;
-    const isActive = path === item.to;
+    const isActive =
+      item.to === '/resources'
+        ? path === '/resources' || path.startsWith('/resources/')
+        : path === item.to;
     return (
       <Link
         key={item.to}
         to={item.to}
         onClick={() => setSidebarOpen(false)}
-        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+        className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
           isActive
             ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
@@ -81,18 +105,16 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white px-4 py-5 dark:bg-slate-900">
+    <div className="flex h-full flex-col justify-between overflow-y-auto bg-white px-4 py-5 dark:bg-slate-900">
       <div>
         <div className="flex items-center justify-between px-2 pb-6">
           <Link
             to="/"
             onClick={() => setSidebarOpen(false)}
-            className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0"
+            aria-label="InvoiceGenTool Home"
+            className="whitespace-nowrap shrink-0"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <FileCheck2 className="h-4 w-4" />
-            </span>
-            <span>InvoiceCraft</span>
+            <BrandLogo size="md" />
           </Link>
           <button
             type="button"
@@ -104,7 +126,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
           </button>
         </div>
 
-        <nav aria-label="Primary workspace navigation" className="space-y-6">
+        <nav aria-label="Primary workspace navigation" className="space-y-5">
           <div>
             <p className="mb-2 px-3 text-xs font-semibold text-slate-400 dark:text-slate-500">
               Workspace
@@ -117,6 +139,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
               Free Tools
             </p>
             <div className="space-y-1">{TOOLS_NAV.map(renderNavLink)}</div>
+          </div>
+
+          <div>
+            <p className="mb-2 px-3 text-xs font-semibold text-slate-400 dark:text-slate-500">
+              Learn &amp; Help
+            </p>
+            <div className="space-y-1">{LEARN_NAV.map(renderNavLink)}</div>
           </div>
         </nav>
       </div>
@@ -176,7 +205,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top Bar */}
         <header className="no-print sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/95">
-          {/* Zone 1: Mobile toggle + Breadcrumb */}
+          {/* Zone 1: Mobile toggle + Brand / Page context */}
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -189,9 +218,10 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
             <div className="flex min-w-0 items-center gap-2 text-sm">
               <Link
                 to="/"
-                className="font-display font-bold tracking-tight text-slate-900 lg:hidden dark:text-white whitespace-nowrap shrink-0"
+                aria-label="InvoiceGenTool Home"
+                className="lg:hidden whitespace-nowrap shrink-0"
               >
-                InvoiceCraft
+                <BrandLogo size="sm" />
               </Link>
               <span className="text-slate-300 lg:hidden dark:text-slate-700">/</span>
               <span className="truncate font-medium text-slate-600 dark:text-slate-300">
@@ -203,7 +233,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
           {/* Zone 2: Concise Quick Links */}
           <nav
             aria-label="Top navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400"
+            className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-400"
           >
             <Link
               to="/"
@@ -212,22 +242,28 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
               Generator
             </Link>
             <Link
-              to="/dashboard"
-              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Dashboard
-            </Link>
-            <Link
-              to="/invoices"
-              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              History
-            </Link>
-            <Link
               to="/quotation-generator"
               className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Quotations
+            </Link>
+            <Link
+              to="/receipt-generator"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Receipts
+            </Link>
+            <Link
+              to="/resources"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              Guides
+            </Link>
+            <Link
+              to="/faq"
+              className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              FAQ
             </Link>
           </nav>
 
@@ -268,7 +304,48 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
 
         {/* Page Main */}
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto w-full max-w-[1280px]">{children}</div>
+          <div className="mx-auto w-full max-w-[1280px]">
+            {path !== '/' && (
+              <nav
+                aria-label="Breadcrumb"
+                className="no-print mb-5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
+              >
+                <Link
+                  to="/"
+                  className="font-medium hover:text-blue-600 dark:hover:text-blue-400"
+                >
+                  Home
+                </Link>
+                {breadcrumbs && breadcrumbs.length > 0 ? (
+                  breadcrumbs.map((crumb, index) => (
+                    <React.Fragment key={`${crumb.label}-${index}`}>
+                      <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      {crumb.to ? (
+                        <Link
+                          to={crumb.to}
+                          className="font-medium hover:text-blue-600 dark:hover:text-blue-400"
+                        >
+                          {crumb.label}
+                        </Link>
+                      ) : (
+                        <span className="font-medium text-slate-700 dark:text-slate-200">
+                          {crumb.label}
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))
+                ) : (
+                  <>
+                    <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                    <span className="font-medium text-slate-700 dark:text-slate-200">
+                      {pageTitle}
+                    </span>
+                  </>
+                )}
+              </nav>
+            )}
+            {children}
+          </div>
         </main>
 
         {/* Footer */}
@@ -276,22 +353,20 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
           <div className="mx-auto max-w-[1280px]">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <Link
-                  to="/"
-                  className="font-display text-base font-bold text-slate-900 dark:text-white"
-                >
-                  InvoiceCraft
+                <Link to="/" aria-label="InvoiceGenTool Home">
+                  <BrandLogo size="sm" />
                 </Link>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   Free online invoice generator for freelancers, agencies, and small businesses.
-                  Create, manage, and export A4 PDF documents locally in your browser.
+                  Customize templates, calculate taxes, and download print-ready A4 PDF documents
+                  without signing up.
                 </p>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  Free Tools
-                </h3>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                  Free Billing Tools
+                </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                   <li>
                     <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400">
@@ -334,9 +409,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  Templates & Guides
-                </h3>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                  Solutions &amp; Guides
+                </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                   <li>
                     <Link
@@ -348,52 +423,65 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
                   </li>
                   <li>
                     <Link
-                      to="/invoice-generator-pdf"
+                      to="/online-invoice-maker"
                       className="hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      Invoice Generator PDF
+                      Online Invoice Maker
                     </Link>
                   </li>
                   <li>
                     <Link
-                      to="/freelance-invoice-generator"
+                      to="/pdf-invoice-generator"
                       className="hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      Freelance Invoice Generator
+                      PDF Invoice Generator
                     </Link>
                   </li>
                   <li>
                     <Link
-                      to="/gst-invoice-generator"
+                      to="/invoice-generator-for-freelancers"
                       className="hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      GST Invoice Generator
+                      For Freelancers
                     </Link>
                   </li>
                   <li>
                     <Link
-                      to="/free-quotation-maker"
+                      to="/invoice-generator-for-small-business"
                       className="hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      Free Quotation Maker
+                      For Small Business
                     </Link>
                   </li>
                   <li>
                     <Link
-                      to="/free-receipt-generator"
+                      to="/professional-invoice-generator"
                       className="hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      Free Receipt Generator
+                      Professional Templates
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/resources"
+                      className="hover:text-blue-600 dark:hover:text-blue-400"
+                    >
+                      Invoicing Resources
                     </Link>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  Company & Legal
-                </h3>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                  Company &amp; Support
+                </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                  <li>
+                    <Link to="/faq" className="hover:text-blue-600 dark:hover:text-blue-400">
+                      FAQ
+                    </Link>
+                  </li>
                   <li>
                     <Link to="/about" className="hover:text-blue-600 dark:hover:text-blue-400">
                       About Us
@@ -430,7 +518,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ pageTitle, children }) => 
             </div>
 
             <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
-              <p>© {new Date().getFullYear()} InvoiceCraft. All rights reserved.</p>
+              <p>© {new Date().getFullYear()} InvoiceGenTool. All rights reserved.</p>
               <p>All invoice data is stored locally in your browser.</p>
             </div>
           </div>

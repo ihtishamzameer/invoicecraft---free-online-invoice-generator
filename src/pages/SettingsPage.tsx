@@ -16,10 +16,11 @@ export const SettingsPage: React.FC = () => {
   const [resetModalOpen, setResetModalOpen] = useState(false);
 
   useSeo({
-    title: 'Settings – InvoiceCraft',
+    title: 'Workspace Settings – InvoiceGenTool',
     description:
-      'Configure default business information, logo, currency, tax rate, invoice numbering format, template, and theme preferences.',
+      'Configure default business information, logo, currency, tax rate, invoice numbering format, template, and theme preferences in InvoiceGenTool.',
     path: '/settings',
+    noindex: true,
   });
 
   const handleSave = (e: React.FormEvent) => {

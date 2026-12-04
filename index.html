@@ -3,56 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker</title>
+    <title>Free Invoice Generator Online – Create Professional Invoices</title>
 
-    <!-- Google Adsense -->
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3811621929909147"
+      crossorigin="anonymous"
+    ></script>
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3811621929909147"
-     crossorigin="anonymous"></script>
-
-     <!--Monetag-->
-     <meta name="monetag" content="93260fe57db931ae874ddf8f7ecb1176">
-     <script src="https://quge5.com/88/tag.min.js" data-zone="319491" async data-cfasync="false"></script>
-     
-     <!--Google Search Console-->
-     <meta name="google-site-verification" content="GTN0ojJAJt6bkNvIFy08wK5qV1x4VXQKGArDIvL7Q5E" />
-     <meta name="google-site-verification" content="RMspqCr00anVKKT7t503g2R1lv-fPYEt3_D2-n1szBU" />
+    <!-- Google Search Console -->
+    <meta name="google-site-verification" content="GTN0ojJAJt6bkNvIFy08wK5qV1x4VXQKGArDIvL7Q5E" />
+    <meta name="google-site-verification" content="RMspqCr00anVKKT7t503g2R1lv-fPYEt3_D2-n1szBU" />
 
     <meta
       name="description"
-      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+      content="Create professional invoices online with InvoiceGenTool. Generate, customize, and download invoices easily using our free online invoice generator."
     />
     <meta
       name="keywords"
-      content="free online invoice generator, invoice generator pdf, free invoice maker, freelance invoice template, gst invoice generator, quotation generator, receipt generator"
+      content="free invoice generator, online invoice generator, invoice generator online, invoice maker, free invoice maker, create invoice online, pdf invoice generator, professional invoice generator"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#2563eb" />
+    <link rel="canonical" href="https://invoicegentool.netlify.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="InvoiceCraft" />
-    <meta property="og:title" content="InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker" />
+    <meta property="og:site_name" content="InvoiceGenTool" />
+    <meta property="og:url" content="https://invoicegentool.netlify.app/" />
+    <meta
+      property="og:title"
+      content="Free Invoice Generator Online – Create Professional Invoices"
+    />
     <meta
       property="og:description"
-      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+      content="Create professional invoices online with InvoiceGenTool. Generate, customize, and download invoices easily using our free online invoice generator."
     />
+    <meta property="og:image" content="https://invoicegentool.netlify.app/og-image.jpg" />
+    <meta
+      property="og:image:alt"
+      content="InvoiceGenTool – Free Online Invoice Generator and A4 PDF Maker"
+    />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="InvoiceCraft – Free Online Invoice Generator &amp; PDF Maker" />
+    <meta
+      name="twitter:title"
+      content="Free Invoice Generator Online – Create Professional Invoices"
+    />
     <meta
       name="twitter:description"
-      content="Create professional invoices online for free with InvoiceCraft. Choose Simple, Modern, or Professional templates, calculate taxes, and download PDF invoices instantly."
+      content="Create professional invoices online with InvoiceGenTool. Generate, customize, and download invoices easily using our free online invoice generator."
     />
+    <meta name="twitter:image" content="https://invoicegentool.netlify.app/og-image.jpg" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Base Structured Data -->
+    <script type="application/ld+json" data-seo-base="true">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://invoicegentool.netlify.app/#website",
+            "url": "https://invoicegentool.netlify.app/",
+            "name": "InvoiceGenTool",
+            "description": "Free online invoice generator, quotation maker, receipt generator, and billing calculators."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://invoicegentool.netlify.app/#organization",
+            "name": "InvoiceGenTool",
+            "url": "https://invoicegentool.netlify.app/",
+            "logo": "https://invoicegentool.netlify.app/favicon.svg"
+          }
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('invoicecraft_settings');
           var theme = saved ? JSON.parse(saved).theme : 'light';
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (theme === 'dark' || (theme === 'system' && prefersDark)) {
             document.documentElement.classList.add('dark');
           }
@@ -62,6 +107,23 @@
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:860px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>InvoiceGenTool – Free Online Invoice Generator</h1>
+        <p>Create professional invoices online with InvoiceGenTool. Customize A4 templates, add your business logo, calculate taxes and discounts, and download print-ready PDF invoices without registration.</p>
+        <p>Please enable JavaScript to use the interactive invoice generator, quotation maker, receipt generator, GST calculator, and discount calculator.</p>
+        <ul>
+          <li><a href="/free-invoice-generator">Free Invoice Generator</a></li>
+          <li><a href="/online-invoice-maker">Online Invoice Maker</a></li>
+          <li><a href="/pdf-invoice-generator">PDF Invoice Generator</a></li>
+          <li><a href="/invoice-generator-for-freelancers">Invoice Generator for Freelancers</a></li>
+          <li><a href="/invoice-generator-for-small-business">Invoice Generator for Small Business</a></li>
+          <li><a href="/professional-invoice-generator">Professional Invoice Generator</a></li>
+          <li><a href="/resources">Invoicing Guides &amp; Resources</a></li>
+          <li><a href="/faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

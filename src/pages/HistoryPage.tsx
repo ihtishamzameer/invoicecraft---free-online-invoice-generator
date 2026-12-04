@@ -22,7 +22,6 @@ import { useRouter } from '../router/Router';
 import { InvoiceDocument, InvoiceStatus } from '../types/invoice';
 import { calculateDocumentTotals, resolveEffectiveStatus } from '../utils/calculations';
 import { formatDisplayDate, formatMoney } from '../utils/formatters';
-import { downloadDocumentPdf } from '../utils/pdfExport';
 
 type FilterTab = 'all' | InvoiceStatus;
 
@@ -43,10 +42,11 @@ export const HistoryPage: React.FC = () => {
   const [previewInvoice, setPreviewInvoice] = useState<InvoiceDocument | null>(null);
 
   useSeo({
-    title: 'Invoice History – InvoiceCraft',
+    title: 'Invoice History – InvoiceGenTool',
     description:
-      'Search, filter, edit, duplicate, and download your saved invoices locally inside InvoiceCraft.',
+      'Search, filter, edit, duplicate, and download your saved invoices locally inside InvoiceGenTool.',
     path: '/invoices',
+    noindex: true,
   });
 
   const filteredInvoices = useMemo(() => {
@@ -125,6 +125,7 @@ export const HistoryPage: React.FC = () => {
 
   const handleDownloadSaved = async (inv: InvoiceDocument) => {
     try {
+      const { downloadDocumentPdf } = await import('../utils/pdfExport');
       const filename = await downloadDocumentPdf(toPreviewData(inv));
       notify(`Downloaded ${filename}.`);
     } catch {

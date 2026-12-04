@@ -112,7 +112,7 @@ export const DocumentPreview: React.FC<DocumentPreviewProps> = ({ data }) => {
                   />
                 )}
                 <div>
-                  <h2 className="font-display text-xl font-bold text-white">{businessName}</h2>
+                  <p className="font-display text-xl font-bold text-white">{businessName}</p>
                   <div className="mt-1.5 space-y-0.5 text-xs leading-relaxed text-slate-300">
                     {data.business.address && (
                       <p className="whitespace-pre-line">{data.business.address}</p>
@@ -126,9 +126,9 @@ export const DocumentPreview: React.FC<DocumentPreviewProps> = ({ data }) => {
               </div>
 
               <div className="sm:text-right">
-                <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
+                <p className="font-display text-2xl font-extrabold tracking-tight text-white">
                   {headingTitle}
-                </h1>
+                </p>
                 <p className="mt-1 font-mono text-sm font-semibold text-slate-200 tabular-nums">
                   {data.documentNumber || '—'}
                 </p>
@@ -159,13 +159,13 @@ export const DocumentPreview: React.FC<DocumentPreviewProps> = ({ data }) => {
                 />
               )}
               <div>
-                <h2
+                <p
                   className={`font-display text-xl font-bold text-slate-900 ${
                     isClassic ? 'tracking-tight' : ''
                   }`}
                 >
                   {businessName}
-                </h2>
+                </p>
                 <div className="mt-1.5 space-y-0.5 text-xs leading-relaxed text-slate-600">
                   {data.business.address && (
                     <p className="whitespace-pre-line">{data.business.address}</p>
@@ -179,14 +179,14 @@ export const DocumentPreview: React.FC<DocumentPreviewProps> = ({ data }) => {
             </div>
 
             <div className="sm:text-right">
-              <h1
+              <p
                 className="font-display text-2xl font-extrabold tracking-tight"
                 style={{
                   color: isModern || isExecutive ? accentColor : '#0F172A',
                 }}
               >
                 {headingTitle}
-              </h1>
+              </p>
               <p className="mt-1 font-mono text-sm font-semibold text-slate-800 tabular-nums">
                 {data.documentNumber || '—'}
               </p>

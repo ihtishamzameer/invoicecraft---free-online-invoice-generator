@@ -10,17 +10,35 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+const CANONICAL_REDIRECTS: Record<string, string> = {
+  '/invoice-generator-pdf': '/pdf-invoice-generator',
+  '/freelance-invoice-generator': '/invoice-generator-for-freelancers',
+};
+
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
-  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const clean = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  return CANONICAL_REDIRECTS[clean] ?? clean;
 }
 
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
 
   useEffect(() => {
+    const raw = window.location.pathname;
+    const canonical = normalizePath(raw);
+    if (raw !== canonical) {
+      window.history.replaceState({}, '', `${canonical}${window.location.search}${window.location.hash}`);
+    }
+  }, []);
+
+  useEffect(() => {
     const onPopState = () => {
-      setPath(normalizePath(window.location.pathname));
+      const next = normalizePath(window.location.pathname);
+      if (window.location.pathname !== next) {
+        window.history.replaceState({}, '', `${next}${window.location.search}${window.location.hash}`);
+      }
+      setPath(next);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -31,7 +49,10 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const nextPath = normalizePath(rawPath || '/');
     const fullUrl = hash ? `${nextPath}#${hash}` : nextPath;
 
-    if (normalizePath(window.location.pathname) !== nextPath || window.location.hash !== (hash ? `#${hash}` : '')) {
+    if (
+      normalizePath(window.location.pathname) !== nextPath ||
+      window.location.hash !== (hash ? `#${hash}` : '')
+    ) {
       window.history.pushState({}, '', fullUrl);
     }
     setPath(nextPath);

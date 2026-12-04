@@ -1,6 +1,6 @@
 {
-  "name": "InvoiceCraft – Free Online Invoice Generator",
-  "description": "Create professional invoices, quotations, and receipts online for free. Customize templates, calculate taxes and discounts, manage history locally, and download print-ready PDFs.",
+  "name": "InvoiceGenTool – Free Online Invoice Generator",
+  "description": "Create professional invoices online with InvoiceGenTool. Generate, customize, and download A4 PDF invoices, quotations, and receipts for free with no signup.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

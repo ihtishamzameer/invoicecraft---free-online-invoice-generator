@@ -7,55 +7,65 @@ import { isValidEmail } from '../utils/formatters';
 
 export const AboutPage: React.FC = () => {
   useSeo({
-    title: 'About Us – InvoiceCraft',
+    title: 'About Us – InvoiceGenTool',
     description:
-      'Learn about InvoiceCraft, our mission to provide fast, privacy-first, free online invoicing and financial tools with zero registration.',
+      'Learn about InvoiceGenTool, our mission to provide fast, privacy-first, free online invoicing, quotation, receipt, and tax calculation tools with zero registration.',
+    breadcrumbLabel: 'About Us',
     path: '/about',
   });
 
   return (
     <article className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 dark:border-slate-800 dark:bg-slate-900">
       <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-        About InvoiceCraft
+        About InvoiceGenTool
       </h1>
       <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        InvoiceCraft was built for freelancers, independent contractors, consultants, and small
-        businesses who need a clean, dependable way to generate invoices, quotations, and payment
-        receipts without paying for bloated subscription software or handing client records to a
-        third-party database.
+        InvoiceGenTool was created for freelancers, independent contractors, consultants, and small
+        businesses who need a fast, dependable way to produce clean invoices, project quotations,
+        and payment receipts without paying monthly subscriptions or uploading sensitive client
+        records to third-party databases.
       </p>
 
       <section className="space-y-2 border-t border-slate-200 pt-6 dark:border-slate-800">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          Privacy-First Architecture
+          Privacy-First Browser Architecture
         </h2>
         <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Every document you create in InvoiceCraft is processed directly inside your web browser.
-          Saved invoices, business profiles, logos, and settings are stored locally via your
-          browser&apos;s LocalStorage API. No accounts, logins, or cloud sync servers stand between
-          you and your paperwork.
+          Every document you assemble in InvoiceGenTool is generated directly inside your browser.
+          Saved invoices, business profiles, uploaded logos, and numbering preferences are stored
+          locally in your browser&apos;s LocalStorage. No accounts, logins, or remote billing
+          databases stand between you and your work.
         </p>
       </section>
 
       <section className="space-y-2 border-t border-slate-200 pt-6 dark:border-slate-800">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          What We Offer
+          What InvoiceGenTool Includes
         </h2>
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          <li>Free Online Invoice Generator with Modern, Minimal, and Professional A4 templates</li>
-          <li>Quotation Generator with one-click conversion into invoices</li>
-          <li>Receipt Generator for official payment confirmations</li>
-          <li>GST & Sales Tax Calculator and Discount & Savings Calculator</li>
-          <li>Local Invoice History & Billing Dashboard</li>
+          <li>
+            Free Online Invoice Generator with Simple, Modern, Professional, Classic, and Executive
+            A4 designs
+          </li>
+          <li>Quotation Generator with one-click conversion into numbered invoices</li>
+          <li>Receipt Generator for official payment confirmations and partial deposit tracking</li>
+          <li>GST &amp; Sales Tax Calculator and Stacked Discount Calculator</li>
+          <li>Local Invoice History, status tracking, and educational invoicing guides</li>
         </ul>
       </section>
 
-      <div className="border-t border-slate-200 pt-6 dark:border-slate-800">
+      <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6 dark:border-slate-800">
         <Link
           to="/"
           className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
         >
           Start Creating Invoices
+        </Link>
+        <Link
+          to="/resources"
+          className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        >
+          Browse Invoicing Guides
         </Link>
       </div>
     </article>
@@ -72,9 +82,10 @@ export const ContactPage: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useSeo({
-    title: 'Contact Us – InvoiceCraft',
+    title: 'Contact Us – InvoiceGenTool',
     description:
-      'Get in touch with the InvoiceCraft team for support, bug reports, feature suggestions, or partnership inquiries.',
+      'Contact InvoiceGenTool for support, bug reports, template suggestions, or general inquiries.',
+    breadcrumbLabel: 'Contact Us',
     path: '/contact',
   });
 
@@ -105,8 +116,8 @@ export const ContactPage: React.FC = () => {
           Contact Us
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          Have a question, bug report, or template request? Reach out using the form below or email
-          us directly.
+          Have a question, bug report, or feature suggestion for InvoiceGenTool? Prepare your
+          message below or email us directly.
         </p>
       </div>
 
@@ -114,10 +125,10 @@ export const ContactPage: React.FC = () => {
         <Mail className="h-4 w-4 text-blue-600 dark:text-blue-400" />
         <span className="text-slate-600 dark:text-slate-300">Direct Email:</span>
         <a
-          href="mailto:support@invoicecraft.app"
+          href="mailto:support@invoicegentool.app"
           className="font-medium text-blue-600 hover:underline dark:text-blue-400"
         >
-          support@invoicecraft.app
+          support@invoicegentool.app
         </a>
       </div>
 
@@ -130,14 +141,14 @@ export const ContactPage: React.FC = () => {
                 Inquiry Ready to Send
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Thank you, {name}. Because InvoiceCraft is a static client-side application without a
-                backend server, please click below to open your email client with your message
-                pre-filled.
+                Thank you, {name}. Because InvoiceGenTool runs client-side without collecting form
+                submissions on a backend server, click below to open your email client with your
+                message pre-filled.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
-                  href={`mailto:support@invoicecraft.app?subject=${encodeURIComponent(
-                    subject || 'InvoiceCraft Inquiry'
+                  href={`mailto:support@invoicegentool.app?subject=${encodeURIComponent(
+                    subject || 'InvoiceGenTool Inquiry'
                   )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
                   className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
                 >
@@ -256,9 +267,10 @@ export const ContactPage: React.FC = () => {
 
 export const PrivacyPolicyPage: React.FC = () => {
   useSeo({
-    title: 'Privacy Policy – InvoiceCraft',
+    title: 'Privacy Policy – InvoiceGenTool',
     description:
-      'Read the InvoiceCraft Privacy Policy covering local browser storage, zero server data collection, cookies, and third-party advertising disclosures.',
+      'Read the InvoiceGenTool Privacy Policy covering local browser storage, zero server data collection, cookies, and third-party advertising disclosures.',
+    breadcrumbLabel: 'Privacy Policy',
     path: '/privacy-policy',
   });
 
@@ -268,15 +280,15 @@ export const PrivacyPolicyPage: React.FC = () => {
         Privacy Policy
       </h1>
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Last updated: December 2026
+        Last updated: December 3, 2026
       </p>
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          1. Local-Only Invoice & Business Data
+          1. Local-Only Invoice &amp; Business Data
         </h2>
         <p>
-          InvoiceCraft operates as a client-side static web application. All business information,
+          InvoiceGenTool operates as a client-side web application. All business details, uploaded
           logos, client contact details, invoices, quotations, receipts, and workspace preferences
           you enter are saved exclusively in your browser&apos;s LocalStorage. We do not transmit,
           collect, store, or sell your invoice records on external servers.
@@ -285,13 +297,13 @@ export const PrivacyPolicyPage: React.FC = () => {
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          2. Cookies & Third-Party Advertising (Google AdSense)
+          2. Cookies &amp; Third-Party Advertising (Google AdSense)
         </h2>
         <p>
-          We may display advertisements served by Google AdSense or similar advertising partners to
-          keep InvoiceCraft free. Third-party vendors, including Google, may use cookies to serve
-          ads based on a user&apos;s prior visits to this website or other websites. Users may opt
-          out of personalized advertising by visiting{' '}
+          We may display advertisements served by Google AdSense to help keep InvoiceGenTool free.
+          Third-party vendors, including Google, may use cookies to serve ads based on a user&apos;s
+          prior visits to this website or other websites. Users may opt out of personalized
+          advertising by visiting{' '}
           <a
             href="https://www.google.com/settings/ads"
             target="_blank"
@@ -306,12 +318,12 @@ export const PrivacyPolicyPage: React.FC = () => {
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          3. Server Logs & Analytics
+          3. Infrastructure Logs
         </h2>
         <p>
-          Standard static hosting providers (such as Vercel) may record anonymous technical access
-          logs (such as IP address, browser type, and requested URL) strictly for infrastructure
-          security and reliability.
+          Our static web hosting provider (Netlify) may record standard anonymous technical request
+          logs (such as IP address, browser user agent, and requested path) strictly for network
+          security, abuse prevention, and delivery reliability.
         </p>
       </section>
 
@@ -320,8 +332,9 @@ export const PrivacyPolicyPage: React.FC = () => {
           4. Your Control Over Data
         </h2>
         <p>
-          You can delete individual invoices, quotations, receipts, or reset settings at any time
-          within the application, or clear all site data through your browser settings.
+          You can delete saved invoices, quotations, receipts, or reset settings at any time inside
+          the application, or remove all LocalStorage data directly through your browser privacy
+          settings.
         </p>
       </section>
     </article>
@@ -330,9 +343,10 @@ export const PrivacyPolicyPage: React.FC = () => {
 
 export const TermsPage: React.FC = () => {
   useSeo({
-    title: 'Terms and Conditions – InvoiceCraft',
+    title: 'Terms and Conditions – InvoiceGenTool',
     description:
-      'Review the Terms and Conditions governing use of InvoiceCraft free invoicing, quotation, receipt, and tax calculation tools.',
+      'Review the Terms and Conditions governing use of InvoiceGenTool free invoicing, quotation, receipt, and tax calculation tools.',
+    breadcrumbLabel: 'Terms and Conditions',
     path: '/terms',
   });
 
@@ -342,7 +356,7 @@ export const TermsPage: React.FC = () => {
         Terms and Conditions
       </h1>
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Last updated: December 2026
+        Last updated: December 3, 2026
       </p>
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -350,8 +364,9 @@ export const TermsPage: React.FC = () => {
           1. Acceptance of Terms
         </h2>
         <p>
-          By accessing or using InvoiceCraft, you agree to be bound by these Terms and Conditions.
-          If you do not agree, please discontinue use of the website.
+          By accessing or using InvoiceGenTool (https://invoicegentool.netlify.app/), you agree to be
+          bound by these Terms and Conditions. If you do not agree, please discontinue use of the
+          website.
         </p>
       </section>
 
@@ -360,20 +375,20 @@ export const TermsPage: React.FC = () => {
           2. Permitted Use
         </h2>
         <p>
-          InvoiceCraft provides free browser-based document generation and calculation utilities for
+          InvoiceGenTool provides free browser-based document generation and calculation tools for
           personal and commercial billing. You are solely responsible for verifying the accuracy of
-          all figures, tax rates, legal notices, and compliance requirements on documents you issue.
+          all figures, tax rates, legal notices, and regulatory compliance on documents you issue.
         </p>
       </section>
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">
-          3. Data Persistence & Backups
+          3. Data Persistence &amp; Backups
         </h2>
         <p>
-          Because data is stored in your browser&apos;s LocalStorage, clearing browser cache/site
-          data or switching devices will not carry over unsaved or locally stored records. We
-          recommend downloading PDF copies of finalized invoices for permanent accounting archives.
+          Because saved records reside in your browser&apos;s LocalStorage, clearing browser site
+          data or switching devices will not transfer stored drafts. Always download PDF copies of
+          finalized invoices for permanent accounting records.
         </p>
       </section>
 
@@ -382,8 +397,8 @@ export const TermsPage: React.FC = () => {
           4. Limitation of Liability
         </h2>
         <p>
-          InvoiceCraft is provided on an &quot;as-is&quot; and &quot;as-available&quot; basis
-          without warranties of any kind. In no event shall InvoiceCraft or its contributors be
+          InvoiceGenTool is provided on an &quot;as-is&quot; and &quot;as-available&quot; basis
+          without warranties of any kind. In no event shall InvoiceGenTool or its maintainers be
           liable for any indirect, incidental, or consequential damages arising from use of the
           tools.
         </p>
@@ -394,9 +409,10 @@ export const TermsPage: React.FC = () => {
 
 export const DisclaimerPage: React.FC = () => {
   useSeo({
-    title: 'Disclaimer – InvoiceCraft',
+    title: 'Disclaimer – InvoiceGenTool',
     description:
-      'Important legal, tax, and financial disclaimer regarding documents and calculations created with InvoiceCraft.',
+      'Important legal, tax, and accounting disclaimer regarding documents and calculations created with InvoiceGenTool.',
+    breadcrumbLabel: 'Disclaimer',
     path: '/disclaimer',
   });
 
@@ -406,7 +422,7 @@ export const DisclaimerPage: React.FC = () => {
         Disclaimer
       </h1>
       <p className="text-xs text-slate-500 dark:text-slate-400">
-        Last updated: December 2026
+        Last updated: December 3, 2026
       </p>
 
       <section className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -415,8 +431,8 @@ export const DisclaimerPage: React.FC = () => {
         </h2>
         <p>
           The invoice templates, quotation forms, receipts, GST calculators, and discount
-          calculators provided by InvoiceCraft are intended strictly as general productivity tools.
-          They do not constitute professional tax, legal, or accounting advice.
+          calculators provided by InvoiceGenTool are general productivity utilities. They do not
+          constitute professional tax, legal, or accounting advice.
         </p>
       </section>
 

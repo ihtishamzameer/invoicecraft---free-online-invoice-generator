@@ -30,7 +30,6 @@ import {
 } from '../utils/calculations';
 import { CURRENCIES } from '../utils/currencies';
 import { formatDisplayDate, formatMoney } from '../utils/formatters';
-import { downloadDocumentPdf } from '../utils/pdfExport';
 
 export const QuotationGeneratorPage: React.FC = () => {
   const {
@@ -97,6 +96,7 @@ export const QuotationGeneratorPage: React.FC = () => {
     if (isDownloading) return;
     setIsDownloading(true);
     try {
+      const { downloadDocumentPdf } = await import('../utils/pdfExport');
       const filename = await downloadDocumentPdf(previewData);
       notify(`Downloaded ${filename}.`);
     } catch {
@@ -107,9 +107,9 @@ export const QuotationGeneratorPage: React.FC = () => {
   };
 
   useSeo({
-    title: 'Free Quotation Generator – Create & Download Quote PDFs | InvoiceCraft',
+    title: 'Free Quotation Generator – Create & Download Quote PDFs | InvoiceGenTool',
     description:
-      'Create professional project estimates and business quotations online for free. Download A4 PDF quotes or convert accepted quotes into invoices in one click.',
+      'Create professional project estimates and business quotations online for free with InvoiceGenTool. Download A4 PDF quotes or convert approved quotes into invoices.',
     keywords:
       'quotation generator, free quote maker online, business estimate pdf, price quote template, convert quote to invoice',
     breadcrumbLabel: 'Quotation Generator',
@@ -117,7 +117,8 @@ export const QuotationGeneratorPage: React.FC = () => {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'InvoiceCraft Quotation Generator',
+      name: 'InvoiceGenTool Quotation Generator',
+      url: 'https://invoicegentool.netlify.app/quotation-generator',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

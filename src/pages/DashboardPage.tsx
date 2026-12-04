@@ -21,10 +21,11 @@ export const DashboardPage: React.FC = () => {
   const { navigate } = useRouter();
 
   useSeo({
-    title: 'Dashboard – InvoiceCraft',
+    title: 'Billing Dashboard – InvoiceGenTool',
     description:
-      'Monitor your total invoiced revenue, paid, unpaid, and overdue invoices, and manage recent client billing inside InvoiceCraft.',
+      'Monitor your total invoiced revenue, paid, unpaid, and overdue invoices, and manage recent client billing inside InvoiceGenTool.',
     path: '/dashboard',
+    noindex: true,
   });
 
   const stats = useMemo(() => {

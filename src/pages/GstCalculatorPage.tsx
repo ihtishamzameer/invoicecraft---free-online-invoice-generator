@@ -20,9 +20,9 @@ export const GstCalculatorPage: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
 
   useSeo({
-    title: 'Free GST Calculator – Inclusive & Exclusive Tax Breakdown | InvoiceCraft',
+    title: 'Free GST Calculator – Inclusive & Exclusive Tax Breakdown | InvoiceGenTool',
     description:
-      'Calculate GST, VAT, or Sales Tax accurately online. Add tax to net prices or extract embedded GST from gross totals with automatic CGST and SGST splits.',
+      'Calculate GST, VAT, or Sales Tax accurately online with InvoiceGenTool. Add tax to net prices or extract embedded GST from gross totals with CGST/SGST splits.',
     keywords:
       'gst calculator, reverse gst calculator, inclusive exclusive tax calculator, cgst sgst calculator, sales tax calculator online',
     breadcrumbLabel: 'GST Calculator',
@@ -30,7 +30,8 @@ export const GstCalculatorPage: React.FC = () => {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'InvoiceCraft GST Calculator',
+      name: 'InvoiceGenTool GST Calculator',
+      url: 'https://invoicegentool.netlify.app/gst-calculator',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -291,6 +292,40 @@ export const GstCalculatorPage: React.FC = () => {
           </div>
         </section>
       </div>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          How GST Inclusive &amp; Exclusive Calculations Work
+        </h2>
+        <div className="mt-3 grid grid-cols-1 gap-5 text-sm leading-relaxed text-slate-600 md:grid-cols-2 dark:text-slate-400">
+          <div>
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Adding GST (Tax-Exclusive Price)
+            </h3>
+            <p className="mt-1">
+              Multiply your net subtotal by the tax percentage to find the tax amount, then add it
+              to the net amount. For example, $1,000 at 18% GST yields $180 tax and a $1,180 gross
+              total.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Extracting GST (Tax-Inclusive Price)
+            </h3>
+            <p className="mt-1">
+              Divide the gross total by (1 + rate / 100) to find the original net value, then
+              subtract that net value from the gross total. Learn more in our{' '}
+              <Link
+                to="/resources/how-to-calculate-invoice-totals"
+                className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                invoice total calculation guide
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
 
       <AdSlot slotName="gst-calculator-bottom" />
     </div>

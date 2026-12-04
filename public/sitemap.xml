@@ -1,21 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://invoicecraft.example.com/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://invoicecraft.example.com/dashboard</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicecraft.example.com/invoices</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicecraft.example.com/quotation-generator</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/receipt-generator</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/gst-calculator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicecraft.example.com/discount-calculator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://invoicecraft.example.com/free-invoice-generator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/invoice-generator-pdf</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/freelance-invoice-generator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/gst-invoice-generator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/free-quotation-maker</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/free-receipt-generator</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://invoicecraft.example.com/about</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://invoicecraft.example.com/contact</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://invoicecraft.example.com/privacy-policy</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://invoicecraft.example.com/terms</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://invoicecraft.example.com/disclaimer</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+
+  <!-- Core Free Tools -->
+  <url><loc>https://invoicegentool.netlify.app/quotation-generator</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/receipt-generator</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/gst-calculator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/discount-calculator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- SEO Landing Pages -->
+  <url><loc>https://invoicegentool.netlify.app/free-invoice-generator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/online-invoice-maker</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/pdf-invoice-generator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/invoice-generator-for-freelancers</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/invoice-generator-for-small-business</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/professional-invoice-generator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/gst-invoice-generator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/free-quotation-maker</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/free-receipt-generator</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Resources & Guides -->
+  <url><loc>https://invoicegentool.netlify.app/resources</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-to-create-an-invoice-online-for-free</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/what-information-should-an-invoice-include</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-to-create-professional-business-invoices</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/invoice-vs-receipt-key-differences</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-to-create-an-invoice-for-freelancers</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-to-calculate-invoice-totals</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/common-invoice-mistakes-to-avoid</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-to-generate-and-download-an-invoice-pdf</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/what-is-an-invoice-number</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/resources/how-small-businesses-can-manage-invoices</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Trust, Support & Legal Pages -->
+  <url><loc>https://invoicegentool.netlify.app/faq</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/about</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/contact</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/privacy-policy</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/terms</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://invoicegentool.netlify.app/disclaimer</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

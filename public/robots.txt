@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+# Exclude local-browser workspace views from search indexing
+Disallow: /dashboard
+Disallow: /invoices
+Disallow: /settings
+
+Sitemap: https://invoicegentool.netlify.app/sitemap.xml

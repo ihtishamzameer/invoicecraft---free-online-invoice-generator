@@ -18,7 +18,6 @@ import {
 } from '../utils/calculations';
 import { CURRENCIES } from '../utils/currencies';
 import { formatDisplayDate, formatMoney } from '../utils/formatters';
-import { downloadDocumentPdf } from '../utils/pdfExport';
 
 export const ReceiptGeneratorPage: React.FC = () => {
   const { receipts, settings, saveReceipt, deleteReceipt, notify } = useAppStore();
@@ -77,6 +76,7 @@ export const ReceiptGeneratorPage: React.FC = () => {
     if (isDownloading) return;
     setIsDownloading(true);
     try {
+      const { downloadDocumentPdf } = await import('../utils/pdfExport');
       const filename = await downloadDocumentPdf(previewData);
       notify(`Downloaded ${filename}.`);
     } catch {
@@ -87,9 +87,9 @@ export const ReceiptGeneratorPage: React.FC = () => {
   };
 
   useSeo({
-    title: 'Free Receipt Generator – Payment Receipt Maker & PDF | InvoiceCraft',
+    title: 'Free Receipt Generator – Payment Receipt Maker & PDF | InvoiceGenTool',
     description:
-      'Generate official payment receipts online for free. Record payment method, reference number, and amount paid, then download clean A4 PDF receipts instantly.',
+      'Generate official payment receipts online for free with InvoiceGenTool. Record payment method, reference number, and amount paid, then download A4 PDF receipts.',
     keywords:
       'receipt generator, free payment receipt maker, printable receipt pdf, cash receipt template online, customer payment receipt',
     breadcrumbLabel: 'Receipt Generator',
@@ -97,7 +97,8 @@ export const ReceiptGeneratorPage: React.FC = () => {
     schema: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'InvoiceCraft Receipt Generator',
+      name: 'InvoiceGenTool Receipt Generator',
+      url: 'https://invoicegentool.netlify.app/receipt-generator',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
